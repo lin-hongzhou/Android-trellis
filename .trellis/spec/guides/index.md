@@ -23,6 +23,7 @@ These guides help you **ask the right questions before coding**.
 |-------|---------|-------------|
 | [Code Reuse Thinking Guide](./code-reuse-thinking-guide.md) | Identify patterns and reduce duplication | When you notice repeated patterns |
 | [Cross-Layer Thinking Guide](./cross-layer-thinking-guide.md) | Think through data flow across layers | Features spanning multiple layers |
+| [Android Review Guide](./android-review-guide.md) | Android-specific review checkpoints (leaks, main-thread IO, Kotlin/Java interop) | Reviewing or writing Android code |
 
 ---
 
@@ -50,6 +51,16 @@ These guides help you **ask the right questions before coding**.
 - [ ] Multiple branches update the same derived state from `kind` / `action`
 
 → Read [Code Reuse Thinking Guide](./code-reuse-thinking-guide.md)
+
+### When to Think About Android-Specific Risks
+
+- [ ] Touching an Activity/Fragment/View lifecycle, or holding a `Context`/`View` reference → think **memory leaks** (static refs, inner classes, uncancelled callbacks, Fragment view outliving `onDestroyView`)
+- [ ] Crossing the Kotlin ↔ Java boundary → think **null safety & interop annotations** (platform types `T!`, `@Nullable/@NonNull`, `@JvmStatic/@JvmField/@JvmOverloads`, calling `suspend`/`Flow` from Java)
+- [ ] Adding any I/O, network, or DB call → think **which thread / dispatcher** (never on main thread; no bare `Thread`/`GlobalScope`)
+- [ ] Adding a DI binding → think **scope** (`@Singleton` vs `@ViewModelScoped`, where the module lives, `@Binds` vs `@Provides`)
+- [ ] Adding a field to a `domain` model → check it does **not** leak an `android.*` type into the pure business layer
+
+→ Read [Android Review Guide](./android-review-guide.md)
 
 ### When Verifying AI Cross-Review Results
 

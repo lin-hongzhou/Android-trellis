@@ -73,8 +73,24 @@ max_journal_lines: 2000
 #     path: ./webapp
 #     git: true
 
+# Android multi-module MVVM layout.
+# NOTE: adjust names/paths to match your settings.gradle(.kts) include(...) entries.
+packages:
+  app:
+    path: app                    # 壳工程 / 组装层 (Application, 导航宿主)
+  core:
+    path: core                   # 通用工具、网络、DI 基础设施
+  domain:
+    path: domain                 # 纯 Kotlin/Java 业务层 (无 Android 依赖)
+  data:
+    path: data                   # Repository 实现 + 数据源
+  feature-login:
+    path: feature/login          # 按 feature 拆的模块 (按需增减)
+  feature-home:
+    path: feature/home
+
 # Default package used when --package is not specified.
-# default_package: frontend
+default_package: app
 
 #-------------------------------------------------------------------------------
 # Channel worker OOM guard
